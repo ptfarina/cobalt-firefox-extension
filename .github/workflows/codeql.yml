@@ -1,7 +1,11 @@
 # CodeQL: varredura de segurança (JS da extensão + host Python) a cada push/PR.
 name: "CodeQL"
 
+permissions:
+  contents: read
+
 on:
+  workflow_dispatch:
   push:
     branches: ["main"]
   pull_request:
@@ -23,12 +27,12 @@ jobs:
         language: ["javascript-typescript", "python"]
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Initialize CodeQL
-        uses: github/codeql-action/init@v3
+        uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           languages: ${{ matrix.language }}
       - name: Perform CodeQL Analysis
-        uses: github/codeql-action/analyze@v3
+        uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           category: "/language:${{ matrix.language }}"
